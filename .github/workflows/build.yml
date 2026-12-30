@@ -7,6 +7,7 @@ jobs:
     steps:
       - run: apk add --no-cache cmake make pkgconf
       - uses: actions/checkout@v4
+      - run: mkdir -p src data psp && mv *.c *.h data.S src/ && mv data.bin data/ && mv *.PNG psp/
       - run: psp-cmake -B build
       - run: cmake --build build
       - uses: actions/upload-artifact@v4
